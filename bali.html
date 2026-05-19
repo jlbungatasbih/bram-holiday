@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bali, slowly. — 10-day journey · bram holiday</title>
+<meta name="description" content="A 10-day small-group journey across Bali — Sanur, Ubud, Munduk, Pemuteran, Amed, Uluwatu. Locally led, unhurried." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #fafafa;
+    --bg-elev: #ffffff;
+    --bg-subtle: #f4f4f5;
+    --fg: #0a0a0a;
+    --fg-muted: #71717a;
+    --fg-faint: #a1a1aa;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
+    --accent: #ea580c;
+    --accent-soft: rgba(234, 88, 12, 0.1);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 24px -8px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.18);
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0a0a0a;
+    --bg-elev: #111111;
+    --bg-subtle: #161616;
+    --fg: #fafafa;
+    --fg-muted: #a1a1aa;
+    --fg-faint: #71717a;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --accent: #fb923c;
+    --accent-soft: rgba(251, 146, 60, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-md: 0 4px 24px -8px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.4);
+    --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.7);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--fg);
+    background: var(--bg);
+    letter-spacing: -0.01em;
+    transition: background 0.3s, color 0.3s;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--fg); color: var(--bg); }
+
+  .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--fg-muted); text-transform: uppercase; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 500; letter-spacing: -0.02em; font-size: 15px; }
+  .logo-mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--fg) 0%, var(--fg-muted) 100%);
+    position: relative; overflow: hidden;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, var(--accent) 0%, transparent 60%);
+    opacity: 0.6;
+  }
+  .nav-back { display: inline-flex; align-items: center; gap: 6px; color: var(--fg-muted); font-size: 13.5px; }
+  .nav-back:hover { color: var(--fg); }
+  .nav-cta { display: flex; align-items: center; gap: 8px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 13.5px; font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--fg); color: var(--bg); box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 1px 2px rgba(0,0,0,0.12); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.18), 0 1px 0 rgba(255,255,255,0.12) inset; }
+  .btn-ghost { color: var(--fg); border-color: var(--border); background: transparent; }
+  .btn-ghost:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+  .btn-lg { height: 44px; padding: 0 20px; font-size: 14.5px; border-radius: 10px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border); color: var(--fg-muted); transition: all 0.18s;
+  }
+  .icon-btn:hover { color: var(--fg); border-color: var(--border-strong); background: var(--bg-subtle); }
+
+  /* ---------- Breadcrumbs ---------- */
+  .crumbs { padding: 20px 0 0; font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); letter-spacing: 0.05em; text-transform: uppercase; }
+  .crumbs a:hover { color: var(--fg); }
+  .crumbs span { color: var(--fg-faint); margin: 0 8px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 28px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: end; }
+  .hero-title-block { padding-bottom: 4px; }
+  .hero-badges { display: flex; gap: 8px; margin-bottom: 14px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid var(--border); background: var(--bg-elev); color: var(--fg-muted); }
+  .badge-rating { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .badge .star { width: 10px; height: 10px; fill: currentColor; }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.035em; margin: 8px 0 16px; font-weight: 500; }
+  .hero h1 .serif { color: var(--accent); }
+  .hero-lede { font-size: 17px; color: var(--fg-muted); margin: 0 0 24px; max-width: 540px; }
+  .hero-facts { display: flex; gap: 28px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border); }
+  .hero-facts > div .num { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+  .hero-facts > div .label { font-size: 11.5px; color: var(--fg-muted); margin-top: 2px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+  .hero-visual {
+    aspect-ratio: 5/4; border-radius: var(--radius-xl); overflow: hidden; position: relative;
+    background:
+      linear-gradient(0deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 60%),
+      url('https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1200&auto=format&fit=crop') center/cover,
+      linear-gradient(160deg, #f59e0b 0%, #ea580c 50%, #7c2d12 100%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-visual-tag { position: absolute; left: 16px; top: 16px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); }
+  .hero-visual-caption { position: absolute; left: 16px; bottom: 16px; color: #fff; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; opacity: 0.85; }
+
+  /* ---------- Sticky tabs ---------- */
+  .tabs {
+    position: sticky; top: 60px; z-index: 40;
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs-inner { display: flex; align-items: center; justify-content: space-between; height: 52px; gap: 16px; }
+  .tabs-list { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs-list::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 8px 12px; border-radius: 8px; font-size: 13.5px; color: var(--fg-muted);
+    transition: color 0.15s, background 0.15s; white-space: nowrap;
+  }
+  .tab:hover { color: var(--fg); background: var(--bg-subtle); }
+  .tab.active { color: var(--fg); background: var(--bg-subtle); }
+
+  /* ---------- Section ---------- */
+  section { padding: 72px 0; scroll-margin-top: 120px; }
+  .section-title { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; margin: 0 0 8px; }
+  .section-title .serif { color: var(--accent); }
+  .section-sub { color: var(--fg-muted); font-size: 16px; margin: 0 0 40px; max-width: 620px; }
+
+  /* ---------- Overview layout ---------- */
+  .two-col { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 56px; align-items: start; }
+  .overview-body p { font-size: 16px; color: var(--fg-muted); line-height: 1.65; margin: 0 0 18px; }
+  .overview-body p:first-child { color: var(--fg); font-size: 17.5px; }
+  .overview-body strong { color: var(--fg); font-weight: 500; }
+
+  .highlights { margin: 32px 0 0; padding: 24px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .highlights h3 { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); margin: 0 0 16px; font-weight: 500; }
+  .highlights ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .highlights li { display: flex; gap: 10px; align-items: start; font-size: 14.5px; color: var(--fg-muted); }
+  .highlights li svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+  .highlights li strong { color: var(--fg); font-weight: 500; }
+
+  /* ---------- Sidebar trip-info card ---------- */
+  .info-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: 124px; box-shadow: var(--shadow-md); }
+  .info-card h3 { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); margin: 0 0 16px; font-weight: 500; }
+  .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+  .info-row:last-of-type { border-bottom: none; }
+  .info-row .k { color: var(--fg-muted); }
+  .info-row .v { font-weight: 500; }
+  .info-card .price { font-size: 28px; font-weight: 500; letter-spacing: -0.025em; margin-top: 16px; }
+  .info-card .price small { font-size: 12.5px; color: var(--fg-muted); font-weight: 400; letter-spacing: 0; display: block; margin-top: 2px; }
+  .info-card .btn { width: 100%; margin-top: 16px; }
+  .difficulty-dots { display: inline-flex; gap: 3px; }
+  .dot-on { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); }
+  .dot-off { width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); }
+
+  /* ---------- Route / map ---------- */
+  .route { background: var(--bg-elev); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .route-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .route-map { aspect-ratio: 5/4; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .route-list { display: flex; flex-direction: column; gap: 2px; }
+  .route-item { display: grid; grid-template-columns: 60px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); transition: padding 0.2s; }
+  .route-item:hover { padding-left: 6px; }
+  .route-day { font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); letter-spacing: 0.05em; text-transform: uppercase; }
+  .route-place { font-size: 16px; font-weight: 500; letter-spacing: -0.015em; }
+  .route-place small { display: block; font-size: 13px; color: var(--fg-muted); margin-top: 2px; font-weight: 400; }
+  .route-arrow { color: var(--fg-faint); }
+
+  /* ---------- Day-by-day timeline ---------- */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .day {
+    display: grid; grid-template-columns: 80px 1fr 280px; gap: 32px;
+    padding: 32px 0; border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .day:last-child { border-bottom: none; }
+  .day-num {
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint);
+    letter-spacing: 0.05em; text-transform: uppercase; position: sticky; top: 130px; align-self: start;
+  }
+  .day-num .big { display: block; font-size: 32px; color: var(--fg); font-weight: 500; letter-spacing: -0.02em; font-family: var(--font-sans); margin-top: 4px; }
+  .day-body h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; margin: 0 0 4px; }
+  .day-body .place { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; display: inline-block; }
+  .day-body p { font-size: 14.5px; color: var(--fg-muted); margin: 0 0 16px; line-height: 1.6; }
+  .day-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .day-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 11.5px; color: var(--fg-muted); }
+  .day-pill svg { color: var(--accent); }
+  .day-img {
+    aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden;
+    background-size: cover; background-position: center;
+    border: 1px solid var(--border);
+    transition: transform 0.4s;
+  }
+  .day:hover .day-img { transform: scale(1.02); }
+
+  /* ---------- Dates calendar ---------- */
+  .dates-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .year-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .year-card h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; margin: 0 0 4px; }
+  .year-card .year-sub { font-size: 12px; color: var(--fg-muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+  .date-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .date {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px 8px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-subtle); transition: all 0.15s;
+    text-align: center; cursor: pointer;
+  }
+  .date:hover { border-color: var(--fg); background: var(--bg); transform: translateY(-1px); }
+  .date .dm { font-size: 14px; font-weight: 500; letter-spacing: -0.015em; }
+  .date .stat { font-size: 10.5px; color: var(--fg-muted); font-family: var(--font-mono); text-transform: uppercase; margin-top: 2px; }
+  .date.full { opacity: 0.4; pointer-events: none; }
+  .date.few { border-color: var(--accent); background: var(--accent-soft); }
+  .date.few .stat { color: var(--accent); font-weight: 500; }
+
+  /* ---------- Included / Excluded ---------- */
+  .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .inc-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .inc-card h3 { font-size: 16px; font-weight: 500; margin: 0 0 16px; }
+  .inc-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--fg-muted); }
+  .inc-card li { display: flex; gap: 8px; align-items: start; }
+  .inc-card li svg { flex-shrink: 0; margin-top: 3px; }
+  .inc-card.included li svg { color: #16a34a; }
+  .inc-card.excluded li svg { color: var(--fg-faint); }
+
+  /* ---------- Reviews ---------- */
+  .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .review { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .review-stars { display: inline-flex; gap: 2px; color: var(--accent); }
+  .review-stars svg { width: 12px; height: 12px; fill: currentColor; }
+  .review-date { font-size: 11.5px; color: var(--fg-muted); font-family: var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+  .review-quote { font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.4; letter-spacing: -0.015em; margin: 0 0 16px; }
+  .review-author { font-size: 13px; color: var(--fg-muted); }
+  .review-author b { color: var(--fg); font-weight: 500; }
+
+  /* ---------- FAQ accordion ---------- */
+  .faq-list { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+  details.faq {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  details.faq[open] { border-color: var(--border-strong); }
+  details.faq summary {
+    list-style: none; cursor: pointer; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 500;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary .chev { color: var(--fg-muted); transition: transform 0.2s; }
+  details.faq[open] summary .chev { transform: rotate(180deg); }
+  details.faq .answer { padding: 0 20px 18px; font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+
+  /* ---------- Final CTA ---------- */
+  .cta-band { padding: 96px 0; text-align: center; background: var(--bg-elev); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cta-band h2 { font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; max-width: 720px; margin: 0 auto 16px; }
+  .cta-band p { color: var(--fg-muted); font-size: 16px; max-width: 480px; margin: 0 auto 28px; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 40px 0 32px; border-top: 1px solid var(--border); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--fg-faint); }
+
+  /* ---------- Reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .two-col { grid-template-columns: 1fr; gap: 36px; }
+    .info-card { position: static; }
+    .route-grid { grid-template-columns: 1fr; gap: 36px; }
+    .reviews-grid, .inc-grid, .dates-wrap { grid-template-columns: 1fr; }
+    .day { grid-template-columns: 60px 1fr; gap: 20px; }
+    .day-img { grid-column: 1 / -1; max-width: 100%; }
+    .day-num { position: static; }
+    section { padding: 56px 0; }
+  }
+  @media (max-width: 560px) {
+    .hero-facts { gap: 18px; }
+    .date-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top nav -->index.html
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"></span><span>bram holiday</span>
+    </a>
+    <a href="index.html#destinations" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      All destinations
+    </a>
+    <div class="nav-cta">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="#book" class="btn btn-primary">Book this trip</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Breadcrumbs -->
+<div class="container crumbs">
+  <a href="index.html">Home</a><span>/</span><a href="index.html#destinations">Destinations</a><span>/</span>Bali · 10 days
+</div>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-title-block">
+      <div class="hero-badges">
+        <span class="badge">Signature</span>
+        <span class="badge badge-rating">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+          4.96 · 184 reviews
+        </span>
+        <span class="badge">10 days</span>
+      </div>
+      <div class="eyebrow">Bali · island of the gods</div>
+      <h1>Bali, <span class="serif">slowly.</span></h1>
+      <p class="hero-lede">A 10-day journey across the island at the right pace — temples and rice terraces in the highlands, reef gardens up north, sea-cliff temples in the south. Locally led, never rushed.</p>
+      <div class="hero-facts">
+        <div><div class="num">10</div><div class="label">Days</div></div>
+        <div><div class="num">6</div><div class="label">Regions</div></div>
+        <div><div class="num">8</div><div class="label">Max group</div></div>
+        <div><div class="num">$1,890</div><div class="label">From / person</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="hero-visual-tag">Tegallalang · Ubud</span>
+      <span class="hero-visual-caption">Photo · day 3 of the route</span>
+    </div>
+  </div>
+</header>
+
+<!-- Sticky tabs -->
+<div class="tabs">
+  <div class="container tabs-inner">
+    <div class="tabs-list" id="tabs">
+      <a href="#overview" class="tab active">Overview</a>
+      <a href="#route" class="tab">Route</a>
+      <a href="#itinerary" class="tab">Day by day</a>
+      <a href="#dates" class="tab">Dates & prices</a>
+      <a href="#included" class="tab">Included</a>
+      <a href="#reviews" class="tab">Reviews</a>
+      <a href="#faq" class="tab">FAQ</a>
+    </div>
+    <a href="#book" class="btn btn-primary" style="flex-shrink:0">Book trip</a>
+  </div>
+</div>
+
+<!-- Overview -->
+<section id="overview">
+  <div class="container two-col">
+    <div class="overview-body reveal">
+      <div class="eyebrow">Overview</div>
+      <h2 class="section-title" style="margin-top:14px">Temples in the morning, <span class="serif">reefs in the afternoon.</span></h2>
+      <p>For many travelers Bali is the gateway to the archipelago — and for good reason. In <strong>ten days</strong> you'll thread your way from the cultural heart of <strong>Ubud</strong>, up into the cool highlands of <strong>Munduk</strong>, down the quiet northern coast at <strong>Pemuteran</strong>, around to the volcano-shadowed east in <strong>Amed</strong>, and finally to the dramatic sea cliffs of <strong>Uluwatu</strong>.</p>
+      <p>The pace is deliberately slow. Every region gets at least one full day to breathe — you'll spend mornings on a rice-field walk, afternoons learning to make offerings with a local family, evenings watching the Kecak fire dance under a temple at sunset.</p>
+      <p>You'll travel with <strong>a maximum of eight people</strong> and a guide who grew up on the island. Hotels are a mix of boutique stays, design villas, and one night in a guesthouse run by a Balinese family in the highlands. Transport between regions is by air-conditioned minibus — short hops, never more than three hours at a time.</p>
+
+      <div class="highlights">
+        <h3>Choose this trip because</h3>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Six distinct regions</strong> — the cultural heart, the mountains, both coasts, and the deep south, all in one route.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Small groups</strong> capped at eight travelers — no two-bus convoys, no megaphones.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Locally owned hotels</strong> wherever possible. Two nights in family-run guesthouses.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Reef rehabilitation visit</strong> in Pemuteran — the longest-running coral restoration project in Asia.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Sunrise hike</strong> through the Munduk highlands with a local guide and a coffee farmer's breakfast.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Drive times kept short</strong> — never more than three hours between stops.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Free reschedule</strong> up to 14 days before departure.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <aside>
+      <div class="info-card reveal">
+        <h3>Trip info</h3>
+        <div class="info-row"><span class="k">Tour code</span><span class="v">BAL-S10</span></div>
+        <div class="info-row"><span class="k">Type</span><span class="v">Small group</span></div>
+        <div class="info-row"><span class="k">Group size</span><span class="v">4 – 8 people</span></div>
+        <div class="info-row"><span class="k">Days</span><span class="v">10</span></div>
+        <div class="info-row"><span class="k">Pace</span><span class="v">Unhurried</span></div>
+        <div class="info-row"><span class="k">Effort</span><span class="v"><span class="difficulty-dots"><span class="dot-on"></span><span class="dot-on"></span><span class="dot-off"></span><span class="dot-off"></span><span class="dot-off"></span></span></span></div>
+        <div class="info-row"><span class="k">Best season</span><span class="v">Apr – Oct</span></div>
+        <div class="info-row"><span class="k">Language</span><span class="v">English · ID</span></div>
+        <div class="price">$1,890 <small>per person, double occupancy</small></div>
+        <a href="#dates" class="btn btn-primary btn-lg">Choose a departure</a>
+        <a href="#itinerary" class="btn btn-ghost" style="width:100%;margin-top:8px">See the itinerary</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Route -->
+<section id="route" class="route">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">The route</div>
+      <h2 class="section-title">Six stops, <span class="serif">one island.</span></h2>
+      <p class="section-sub">Tap any stop for the day-by-day notes.</p>
+    </div>
+
+    <div class="route-grid">
+      <!-- Map (SVG) -->
+      <div class="route-map reveal">
+        <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <!-- Bali outline (stylized) -->
+          <defs>
+            <radialGradient id="seaGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="rgba(56,189,248,0.06)"/>
+              <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="500" height="400" fill="url(#seaGrad)"/>
+          <!-- Bali shape -->
+          <path d="M70,220 Q90,170 140,160 Q190,140 240,150 Q300,140 360,160 Q420,180 440,210 Q450,240 430,265 Q400,285 350,275 Q310,290 270,285 Q230,295 190,280 Q140,290 100,275 Q70,260 70,220 Z"
+                fill="var(--bg-elev)" stroke="var(--border-strong)" stroke-width="1.5"/>
+
+          <!-- Route line connecting stops -->
+          <path d="M400,260 L240,180 L180,200 L120,220 L320,180 L420,250 Z"
+                fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+
+          <!-- Stops -->
+          <g font-family="Geist Mono, monospace" font-size="10" fill="var(--fg)">
+            <!-- Sanur (start, SE) -->
+            <circle cx="400" cy="260" r="6" fill="var(--accent)"/>
+            <circle cx="400" cy="260" r="14" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.35"/>
+            <text x="400" y="285" text-anchor="middle">1 · SANUR</text>
+
+            <!-- Ubud (center) -->
+            <circle cx="240" cy="180" r="5" fill="var(--fg)"/>
+            <text x="240" y="170" text-anchor="middle">2–4 · UBUD</text>
+
+            <!-- Munduk (NW) -->
+            <circle cx="180" cy="200" r="5" fill="var(--fg)"/>
+            <text x="180" y="225" text-anchor="middle">5–6 · MUNDUK</text>
+
+            <!-- Pemuteran (N coast) -->
+            <circle cx="120" cy="220" r="5" fill="var(--fg)"/>
+            <text x="120" y="245" text-anchor="middle">7 · PEMUTERAN</text>
+
+            <!-- Amed (E coast) -->
+            <circle cx="320" cy="180" r="5" fill="var(--fg)"/>
+            <text x="320" y="170" text-anchor="middle">8 · AMED</text>
+
+            <!-- Uluwatu (S Bukit) -->
+            <circle cx="420" cy="250" r="6" fill="var(--accent)"/>
+            <circle cx="420" cy="250" r="14" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.35"/>
+            <text x="420" y="275" text-anchor="middle">9–10 · ULUWATU</text>
+          </g>
+
+          <!-- Compass -->
+          <g transform="translate(450,50)" font-family="Geist Mono, monospace" font-size="9" fill="var(--fg-muted)">
+            <text text-anchor="middle">N</text>
+            <line x1="0" y1="4" x2="0" y2="18" stroke="var(--fg-muted)" stroke-width="1"/>
+            <polygon points="0,4 -3,9 3,9" fill="var(--fg-muted)"/>
+          </g>
+
+          <!-- Scale -->
+          <g transform="translate(40,370)" font-family="Geist Mono, monospace" font-size="9" fill="var(--fg-faint)">
+            <line x1="0" y1="0" x2="80" y2="0" stroke="var(--fg-faint)" stroke-width="1"/>
+            <line x1="0" y1="-3" x2="0" y2="3" stroke="var(--fg-faint)" stroke-width="1"/>
+            <line x1="80" y1="-3" x2="80" y2="3" stroke="var(--fg-faint)" stroke-width="1"/>
+            <text x="40" y="14" text-anchor="middle">~ 60 km</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Route list -->
+      <div class="route-list reveal">
+        <a href="#day-1" class="route-item">
+          <span class="route-day">Day 1</span>
+          <span class="route-place">Sanur<small>Arrival on the east coast</small></span>
+          <span class="route-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+        <a href="#day-2" class="route-item">
+          <span class="route-day">Day 2–4</span>
+          <span class="route-place">Ubud<small>Cultural heart, rice terraces, river valleys</small></span>
+          <span class="route-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+        <a href="#day-5" class="route-item">
+          <span class="route-day">Day 5–6</span>
+          <span class="route-place">Munduk<small>Highlands, coffee farms, waterfalls</small></span>
+          <span class="route-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+        <a href="#day-7" class="route-item">
+          <span class="route-day">Day 7</span>
+          <span class="route-place">Pemuteran<small>North coast reef restoration & snorkeling</small></span>
+          <span class="route-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+        <a href="#day-8" class="route-item">
+          <span class="route-day">Day 8</span>
+          <span class="route-place">Amed<small>East coast, dive sites, fishing villages</small></span>
+          <span class="route-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+        <a href="#day-9" class="route-item">
+          <span class="route-day">Day 9–10</span>
+          <span class="route-place">Uluwatu<small>Cliff temples, Bukit beaches, departure</small></span>
+          <span class="route-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Itinerary / Day-by-day -->
+<section id="itinerary">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:48px">
+      <div class="eyebrow">Day by day</div>
+      <h2 class="section-title">Ten days, <span class="serif">written out.</span></h2>
+      <p class="section-sub">Distances are short, mornings start late, dinner is unhurried. Every day has built-in room for nothing.</p>
+    </div>
+
+    <div class="timeline">
+
+      <article class="day reveal" id="day-1">
+        <div class="day-num">Day<span class="big">01</span></div>
+        <div class="day-body">
+          <span class="place">Sanur · arrival</span>
+          <h3>You land in Bali.</h3>
+          <p>We pick you up at Ngurah Rai airport whenever you arrive — day or night — and drive 25 minutes to Sanur, a quiet, low-rise beach town on the east coast and a much gentler welcome than the south. There's no schedule today. Take a long shower, walk the seafront promenade, eat your first nasi goreng. We meet for a relaxed welcome dinner whenever you're hungry.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Boutique hotel</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/></svg>Airport pickup</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Dinner included</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1559628233-100c798642d4?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#fbbf24,#ea580c)"></div>
+      </article>
+
+      <article class="day reveal" id="day-2">
+        <div class="day-num">Day<span class="big">02</span></div>
+        <div class="day-body">
+          <span class="place">Sanur → Ubud · 1.5h drive</span>
+          <h3>Into the cultural heart.</h3>
+          <p>A short drive inland through villages and rice fields brings us to Ubud. After lunch we walk the Campuhan ridge — an easy ridgeline trail through bamboo and tall grass, almost always empty before 4pm. In the evening, a private temple-offering workshop with a Balinese family in the back-streets of Penestanan: how an offering is built, why, and what each leaf and petal means.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Design villa, 3 nights</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l3 12 6-4 6 4 3-12"/></svg>Ridge walk · 2h</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Family workshop</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#84cc16,#15803d)"></div>
+      </article>
+
+      <article class="day reveal" id="day-3">
+        <div class="day-num">Day<span class="big">03</span></div>
+        <div class="day-body">
+          <span class="place">Ubud · Tegallalang & Tirta Empul</span>
+          <h3>Rice terraces & holy water.</h3>
+          <p>An early start to beat the crowds at Tegallalang's tiered rice terraces — we hike the back trails most travelers never see, through small farming villages where you'll be the only foreigners. After lunch, we visit Tirta Empul, the water temple where Balinese have come to purify since the 10th century. Our guide explains the ritual and you can choose to participate if it feels right.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>Tirta Empul temple</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l3 12 6-4 6 4 3-12"/></svg>Back-trail hike</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Local lunch</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#a3e635,#365314)"></div>
+      </article>
+
+      <article class="day reveal" id="day-4">
+        <div class="day-num">Day<span class="big">04</span></div>
+        <div class="day-body">
+          <span class="place">Ubud · free day</span>
+          <h3>A day for nothing in particular.</h3>
+          <p>Built-in space. Some travelers do a private yoga session, some learn to cook from a chef in his home, some take a long bicycle ride through the rice fields toward the Ayung river, some do absolutely nothing and read by the pool. We'll have a list of options on hand — your guide can book any of them for you, or not.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Free day</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l-2-3M5 17l4-9 4 4 4-3"/></svg>Bike tour · optional</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Cooking class · optional</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#fb923c,#7c2d12)"></div>
+      </article>
+
+      <article class="day reveal" id="day-5">
+        <div class="day-num">Day<span class="big">05</span></div>
+        <div class="day-body">
+          <span class="place">Ubud → Munduk · 2h drive</span>
+          <h3>Up into the highlands.</h3>
+          <p>The road climbs out of central Bali into a different climate — cool, misty, smelling of cloves and coffee. Munduk sits at 800m and the village hasn't changed much in fifty years. We stop at the twin lakes of Tamblingan and Buyan, hike to one of the cascading Munduk waterfalls, and settle into a guesthouse with a view straight down the valley.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Family guesthouse</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l3 12 6-4 6 4 3-12"/></svg>Waterfall hike</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Lake Tamblingan</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1554481923-a6918bd997bc?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#22d3ee,#0c4a6e)"></div>
+      </article>
+
+      <article class="day reveal" id="day-6">
+        <div class="day-num">Day<span class="big">06</span></div>
+        <div class="day-body">
+          <span class="place">Munduk · sunrise & coffee</span>
+          <h3>Sunrise on a ridge, coffee with a farmer.</h3>
+          <p>An optional pre-dawn hike to a ridge with views over both lakes and the distant Mt Batukaru — about 90 minutes up. Breakfast is at a small coffee plantation, with a farmer who'll walk you through how arabica, robusta, and the (controversial) civet coffee actually grow. The afternoon is yours: hot springs, more waterfalls, or the hammock on your porch.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>Sunrise hike · optional</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Coffee tasting</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>Banjar hot springs</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#a3e635,#1a2e05)"></div>
+      </article>
+
+      <article class="day reveal" id="day-7">
+        <div class="day-num">Day<span class="big">07</span></div>
+        <div class="day-body">
+          <span class="place">Munduk → Pemuteran · 2h drive</span>
+          <h3>Down to the north coast.</h3>
+          <p>Pemuteran is quiet, dry, and almost empty of tourists. It's also home to the longest-running coral reef restoration project in Asia — Biorock — which we visit with the divers who started it in 2000. After a guided snorkeling session over the restored reefs (or, optionally, a boat trip to Menjangan Island, generally considered Bali's best snorkeling), dinner under the stars at the beach.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Beach eco-lodge</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M5 5l7 7 7-7M5 19l7-7 7 7"/></svg>Snorkeling included</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Beach dinner</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1586500036706-41963de24d8b?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#5eead4,#134e4a)"></div>
+      </article>
+
+      <article class="day reveal" id="day-8">
+        <div class="day-num">Day<span class="big">08</span></div>
+        <div class="day-body">
+          <span class="place">Pemuteran → Amed · 3h drive</span>
+          <h3>The east coast, in the shadow of a volcano.</h3>
+          <p>The drive east hugs the north coast, then turns south at the foot of Mt Agung. Amed is a string of fishing villages — black-sand beaches, traditional outrigger boats called <em>jukung</em>, and some of the best diving in Bali (including the USS Liberty shipwreck, accessible from shore). Optional dive or snorkel in the afternoon, sunset from a viewpoint with Agung looming behind you.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Beachfront bungalow</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/></svg>Dive · optional</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>Agung viewpoint</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1570789210967-2cac24afeb00?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#fda4af,#7f1d1d)"></div>
+      </article>
+
+      <article class="day reveal" id="day-9">
+        <div class="day-num">Day<span class="big">09</span></div>
+        <div class="day-body">
+          <span class="place">Amed → Uluwatu · 3h drive</span>
+          <h3>To the cliffs of the south.</h3>
+          <p>The longest drive of the trip lands us in Uluwatu, on the Bukit peninsula at Bali's southern tip. The landscape changes completely — limestone cliffs, surf breaks, Mediterranean light. We check in, swim, and head for the Uluwatu temple at sunset, where the <em>Kecak</em> fire dance is performed on the cliff edge as the sun goes into the Indian Ocean. Farewell dinner overlooking the water.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Cliff hotel, 2 nights</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/></svg>Kecak fire dance</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Farewell dinner</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1604608672516-f1b9b1d1ed44?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#f59e0b,#7c2d12)"></div>
+      </article>
+
+      <article class="day reveal" id="day-10">
+        <div class="day-num">Day<span class="big">10</span></div>
+        <div class="day-body">
+          <span class="place">Uluwatu · departure</span>
+          <h3>One more morning.</h3>
+          <p>A slow morning. Breakfast at the cliff, a final swim, an optional surf lesson at Bingin beach for the brave. Check-out is flexible — Ngurah Rai airport is only 30 minutes away, so you can stretch the day until your flight. If you'd like to extend (the Gili Islands, an extra few days in Ubud, a side-trip to Komodo) we can plan it on the spot.</p>
+          <div class="day-meta">
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/></svg>Airport drop-off</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/></svg>Surf lesson · optional</span>
+            <span class="day-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Flexible check-out</span>
+          </div>
+        </div>
+        <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=900&auto=format&fit=crop'),linear-gradient(160deg,#fb923c,#9a3412)"></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Dates & prices -->
+<section id="dates" class="route">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:40px">
+      <div class="eyebrow">Departure dates</div>
+      <h2 class="section-title">Pick a <span class="serif">starting day.</span></h2>
+      <p class="section-sub">Departures from Sanur. Prices below are per person in a double room. Single supplement $290.</p>
+    </div>
+    <div class="dates-wrap">
+      <div class="year-card reveal">
+        <h3>2026</h3>
+        <div class="year-sub">From $1,890 · 5 dates left</div>
+        <div class="date-grid">
+          <div class="date full"><span class="dm">May 14</span><span class="stat">Full</span></div>
+          <div class="date few"><span class="dm">Jun 02</span><span class="stat">2 left</span></div>
+          <div class="date"><span class="dm">Jul 08</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Aug 12</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Sep 05</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Oct 14</span><span class="stat">Open</span></div>
+          <div class="date few"><span class="dm">Nov 02</span><span class="stat">3 left</span></div>
+          <div class="date"><span class="dm">Dec 07</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Dec 21</span><span class="stat">Open</span></div>
+        </div>
+      </div>
+      <div class="year-card reveal">
+        <h3>2027</h3>
+        <div class="year-sub">From $1,990 · Bookings open</div>
+        <div class="date-grid">
+          <div class="date"><span class="dm">Jan 18</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Feb 22</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Mar 15</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Apr 12</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">May 03</span><span class="stat">Open</span></div>
+          <div class="date"><span class="dm">Jun 07</span><span class="stat">Open</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Included / Excluded -->
+<section id="included">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:40px">
+      <div class="eyebrow">What's covered</div>
+      <h2 class="section-title">One price, <span class="serif">no surprises.</span></h2>
+      <p class="section-sub">Written plainly. If it's not in the "included" column, it's not in the price.</p>
+    </div>
+    <div class="inc-grid">
+      <div class="inc-card included reveal">
+        <h3>Included</h3>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>9 nights of hand-picked accommodation</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Private air-conditioned minibus across the island</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Airport pickup & drop-off, anytime</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Local English-speaking guide, all 10 days</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Daily breakfast + 4 included dinners</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>All temple entrances & permits</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Snorkeling gear & boat trip in Pemuteran</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Family workshop in Ubud</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Bali tourist levy</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>24/7 support number while you're here</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Free reschedule up to 14 days before</li>
+        </ul>
+      </div>
+      <div class="inc-card excluded reveal">
+        <h3>Not included</h3>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>International flights to & from Bali</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Indonesia visa (Visa on Arrival, ~$35)</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Lunches & 5 dinners</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Optional activities (diving, cooking class, surf lesson)</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Travel insurance</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Single room supplement ($290)</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tips for guide & drivers</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Personal spending money</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:40px">
+      <div class="eyebrow">Travelers</div>
+      <h2 class="section-title">From people who <span class="serif">went last month.</span></h2>
+      <p class="section-sub">Verified reviews from past departures. We don't moderate the wording.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review reveal">
+        <div class="review-head">
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+          </div>
+          <div class="review-date">Apr 2026 · 10 days</div>
+        </div>
+        <p class="review-quote">"Komang, our guide, knew which restaurants the rice farmers ate at. We never opened Google Maps once."</p>
+        <div class="review-author"><b>Saskia M.</b> · The Hague</div>
+      </div>
+      <div class="review reveal">
+        <div class="review-head">
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+          </div>
+          <div class="review-date">Mar 2026 · 10 days</div>
+        </div>
+        <p class="review-quote">"They built a whole free day into Ubud. I needed it. We did nothing and it was perfect."</p>
+        <div class="review-author"><b>James R.</b> · London</div>
+      </div>
+      <div class="review reveal">
+        <div class="review-head">
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+          </div>
+          <div class="review-date">Feb 2026 · 10 days</div>
+        </div>
+        <p class="review-quote">"Munduk was the surprise — cool, green, almost no tourists. Best two days of the trip."</p>
+        <div class="review-author"><b>Lin C.</b> · Singapore</div>
+      </div>
+      <div class="review reveal">
+        <div class="review-head">
+          <div class="review-stars">
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+            <svg viewBox="0 0 24 24" opacity="0.3"><path d="M12 .587l3.668 7.568L24 9.75l-6 5.847 1.417 8.265L12 19.771l-7.417 4.091L6 15.597 0 9.75l8.332-1.595z"/></svg>
+          </div>
+          <div class="review-date">Jan 2026 · 10 days</div>
+        </div>
+        <p class="review-quote">"The reef in Pemuteran is genuinely beautiful. Snorkeling with the divers who built it back from rubble was worth the trip alone."</p>
+        <div class="review-author"><b>Anders K.</b> · Copenhagen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="route">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:32px">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="section-title">Practical things, <span class="serif">answered.</span></h2>
+    </div>
+    <div class="faq-list reveal">
+
+      <details class="faq" open>
+        <summary>Do I need a visa for Indonesia?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">Most nationalities get a Visa on Arrival at Ngurah Rai airport for around $35, valid for 30 days and extendable once for another 30. Your passport needs to be valid for at least 6 months from your date of entry. Bring USD or pay by card at the visa counter — Indonesian rupiah isn't accepted for the VoA itself.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What's the best time to visit Bali?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">April to October is the dry season — warm, sunny, less humid. May, June, and September are sweet spots: dry weather, fewer crowds than July-August. The wet season (Nov-Mar) is greener and quieter, but expect a daily afternoon downpour. We run trips year-round.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Which vaccinations do I need?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">No vaccinations are required to enter Indonesia. Your home travel-medicine clinic may recommend Hepatitis A, typhoid, and tetanus boosters. We're not doctors and don't give medical advice — please consult yours at least 6 weeks before your trip.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What kind of accommodation can I expect?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">A mix: design boutique hotels in Ubud and Uluwatu, smaller beach properties in Sanur, Pemuteran and Amed, and one family-run guesthouse in Munduk. All have private bathrooms, AC (except Munduk where it's not needed — the highlands are cool), and most have a pool. The Munduk night is intentionally simpler and the highlight of the stay for most travelers.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Can I extend the trip or add other islands?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">Yes — and it's common. Popular add-ons: 3 nights in the Gili Islands (boat from Padangbai), 4 days in Komodo (flight from Denpasar to Labuan Bajo), or 3 extra days in Ubud for yoga & retreat time. We can pre-book any of these and price them as a single trip.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Is this trip suitable for kids / older travelers / solo?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">Yes, yes, and yes. We've run this trip with travelers aged 9 to 78. The pace is unhurried, all walks are optional, and the group is small enough to accommodate different energies. Roughly 30% of our travelers are solo — many specifically because the group is capped at eight.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What's the cancellation policy?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">Free reschedule to any future departure up to 14 days before your start date. Full refund up to 45 days before. Between 14 and 45 days, a $200 admin fee applies. Inside 14 days, the booking is non-refundable but can still be transferred to another person.</div>
+      </details>
+
+      <details class="faq">
+        <summary>How fit do I need to be?<span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></summary>
+        <div class="answer">Moderate. The longest mandatory walk is 2 hours on flat-to-rolling ridge in Ubud. The Munduk sunrise hike is optional and tougher (90 min uphill on a forest path). Snorkeling requires that you can swim. Everything else is at your own pace.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="book" class="cta-band">
+  <div class="container reveal">
+    <h2>Ready to <span class="serif">go slowly?</span></h2>
+    <p>Hold a spot with no deposit. We'll send a full itinerary, a transparent quote, and answer any questions within 24 hours.</p>
+    <div style="display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <a href="index.html#book" class="btn btn-primary btn-lg">Book this trip
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="mailto:halo@bramholiday.id" class="btn btn-ghost btn-lg">Email a planner</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-bottom">
+    <span>© 2026 Bram Holiday · Jl. Hanoman 32, Ubud, Bali</span>
+    <span><a href="index.html">← Back to all destinations</a></span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  // Theme toggle
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const iconSun = document.getElementById('iconSun');
+  const iconMoon = document.getElementById('iconMoon');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    iconSun.style.display = t === 'dark' ? 'block' : 'none';
+    iconMoon.style.display = t === 'dark' ? 'none' : 'block';
+  }
+  applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  themeToggle.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Reveal animation
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 1600);
+
+  // Tab active state based on scroll position
+  const sections = ['overview','route','itinerary','dates','included','reviews','faq'];
+  const tabLinks = document.querySelectorAll('#tabs .tab');
+  const setActive = (id) => {
+    tabLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  };
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setActive(e.target.id);
+    });
+  }, { rootMargin: '-120px 0px -55% 0px', threshold: 0 });
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+
+  // Smooth scroll on date click → CTA
+  document.querySelectorAll('.date').forEach(el => {
+    if (el.classList.contains('full')) return;
+    el.addEventListener('click', () => {
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
